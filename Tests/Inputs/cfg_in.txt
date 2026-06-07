@@ -1,0 +1,858 @@
+@variables:
+Expr
+ExprTail
+Term
+TermTail
+Factor
+SignedBase
+Base
+Num
+Digits
+Digit
+AddOp
+MulOp
+ExprTailA
+ExprTailB
+TermTailA
+TermTailB
+AddOpA
+AddOpB
+MulOpA
+MulOpB
+NonEmptyDigits
+MultiDigit
+ExprA
+ExprB
+ExprC
+ExprD
+ExprE
+ExprF
+ExprG
+ExprH
+ExprI
+ExprJ
+ExprK
+ExprL
+ExprM
+ExprN
+ExprO
+ExprP
+ExprQ
+ExprR
+ExprS
+ExprT
+ExprU
+ExprV
+ExprW
+ExprX
+ExprY
+ExprZ
+TermA
+TermB
+TermC
+TermD
+TermE
+TermF
+TermG
+TermH
+TermI
+TermJ
+TermK
+TermL
+TermM
+TermN
+TermO
+TermP
+TermQ
+TermR
+TermS
+TermT
+TermU
+TermV
+TermW
+TermX
+TermY
+TermZ
+FactorA
+FactorB
+FactorC
+FactorD
+FactorE
+FactorF
+FactorG
+FactorH
+FactorI
+FactorJ
+FactorK
+FactorL
+FactorM
+FactorN
+FactorO
+FactorP
+FactorQ
+FactorR
+FactorS
+FactorT
+FactorU
+FactorV
+FactorW
+FactorX
+FactorY
+FactorZ
+BaseA
+BaseB
+BaseC
+BaseD
+BaseE
+BaseF
+BaseG
+BaseH
+BaseI
+BaseJ
+BaseK
+BaseL
+BaseM
+BaseN
+BaseO
+BaseP
+BaseQ
+BaseR
+BaseS
+BaseT
+BaseU
+BaseV
+BaseW
+BaseX
+BaseY
+BaseZ
+NumA
+NumB
+NumC
+NumD
+NumE
+NumF
+NumG
+NumH
+NumI
+NumJ
+NumK
+NumL
+NumM
+NumN
+NumO
+NumP
+NumQ
+NumR
+NumS
+NumT
+NumU
+NumV
+NumW
+NumX
+NumY
+NumZ
+DigitsA
+DigitsB
+DigitsC
+DigitsD
+DigitsE
+DigitsF
+DigitsG
+DigitsH
+DigitsI
+DigitsJ
+DigitsK
+DigitsL
+DigitsM
+DigitsN
+DigitsO
+DigitsP
+DigitsQ
+DigitsR
+DigitsS
+DigitsT
+DigitsU
+DigitsV
+DigitsW
+DigitsX
+DigitsY
+DigitsZ
+
+@terminals:
+0
+1
++
+-
+*
+/
+(
+)
+
+@start_variable:
+Expr
+
+@rules:
+Expr -> Term ExprTail
+ExprTail -> AddOp Term ExprTail
+ExprTail -> @epsilon
+Term -> Factor TermTail
+TermTail -> MulOp Factor TermTail
+TermTail -> @epsilon
+Factor -> SignedBase
+Factor -> ( Expr )
+SignedBase -> Base
+SignedBase -> - Base
+SignedBase -> - ( Expr )
+Base -> Num
+Base -> ( Expr )
+Num -> Digits
+Digits -> Digit
+Digits -> Digit Digits
+Digit -> 0
+Digit -> 1
+AddOp -> +
+AddOp -> -
+MulOp -> *
+MulOp -> /
+AddOpA -> +
+AddOpB -> -
+MulOpA -> *
+MulOpB -> /
+ExprTailA -> AddOpA Term ExprTail
+ExprTailA -> @epsilon
+ExprTailB -> AddOpB Term ExprTail
+ExprTailB -> @epsilon
+TermTailA -> MulOpA Factor TermTail
+TermTailA -> @epsilon
+TermTailB -> MulOpB Factor TermTail
+TermTailB -> @epsilon
+NonEmptyDigits -> Digit
+NonEmptyDigits -> Digit NonEmptyDigits
+MultiDigit -> Digit Digit
+MultiDigit -> Digit MultiDigit
+ExprA -> TermA ExprTail
+ExprA -> TermA ExprTailA
+ExprA -> Expr
+TermA -> FactorA TermTail
+TermA -> FactorA TermTailA
+TermA -> Term
+FactorA -> SignedBase
+FactorA -> ( ExprA )
+FactorA -> ( Expr )
+FactorA -> Factor
+BaseA -> NumA
+BaseA -> ( ExprA )
+BaseA -> Base
+NumA -> DigitsA
+NumA -> Num
+DigitsA -> Digit
+DigitsA -> Digit DigitsA
+DigitsA -> Digits
+ExprB -> TermB ExprTail
+ExprB -> TermB ExprTailA
+ExprB -> Expr
+ExprB -> ExprA
+TermB -> FactorB TermTail
+TermB -> FactorB TermTailA
+TermB -> Term
+TermB -> TermA
+FactorB -> SignedBase
+FactorB -> ( ExprB )
+FactorB -> ( Expr )
+FactorB -> Factor
+FactorB -> FactorA
+BaseB -> NumB
+BaseB -> ( ExprB )
+BaseB -> Base
+BaseB -> BaseA
+NumB -> DigitsB
+NumB -> Num
+NumB -> NumA
+DigitsB -> Digit
+DigitsB -> Digit DigitsB
+DigitsB -> Digits
+DigitsB -> DigitsA
+ExprC -> TermC ExprTail
+ExprC -> TermC ExprTailA
+ExprC -> Expr
+ExprC -> ExprB
+TermC -> FactorC TermTail
+TermC -> FactorC TermTailA
+TermC -> Term
+TermC -> TermB
+FactorC -> SignedBase
+FactorC -> ( ExprC )
+FactorC -> ( Expr )
+FactorC -> Factor
+FactorC -> FactorB
+BaseC -> NumC
+BaseC -> ( ExprC )
+BaseC -> Base
+BaseC -> BaseB
+NumC -> DigitsC
+NumC -> Num
+NumC -> NumB
+DigitsC -> Digit
+DigitsC -> Digit DigitsC
+DigitsC -> Digits
+DigitsC -> DigitsB
+ExprD -> TermD ExprTail
+ExprD -> TermD ExprTailA
+ExprD -> Expr
+ExprD -> ExprC
+TermD -> FactorD TermTail
+TermD -> FactorD TermTailA
+TermD -> Term
+TermD -> TermC
+FactorD -> SignedBase
+FactorD -> ( ExprD )
+FactorD -> ( Expr )
+FactorD -> Factor
+FactorD -> FactorC
+BaseD -> NumD
+BaseD -> ( ExprD )
+BaseD -> Base
+BaseD -> BaseC
+NumD -> DigitsD
+NumD -> Num
+NumD -> NumC
+DigitsD -> Digit
+DigitsD -> Digit DigitsD
+DigitsD -> Digits
+DigitsD -> DigitsC
+ExprE -> TermE ExprTail
+ExprE -> TermE ExprTailA
+ExprE -> Expr
+ExprE -> ExprD
+TermE -> FactorE TermTail
+TermE -> FactorE TermTailA
+TermE -> Term
+TermE -> TermD
+FactorE -> SignedBase
+FactorE -> ( ExprE )
+FactorE -> ( Expr )
+FactorE -> Factor
+FactorE -> FactorD
+BaseE -> NumE
+BaseE -> ( ExprE )
+BaseE -> Base
+BaseE -> BaseD
+NumE -> DigitsE
+NumE -> Num
+NumE -> NumD
+DigitsE -> Digit
+DigitsE -> Digit DigitsE
+DigitsE -> Digits
+DigitsE -> DigitsD
+ExprF -> TermF ExprTail
+ExprF -> TermF ExprTailA
+ExprF -> Expr
+ExprF -> ExprE
+TermF -> FactorF TermTail
+TermF -> FactorF TermTailA
+TermF -> Term
+TermF -> TermE
+FactorF -> SignedBase
+FactorF -> ( ExprF )
+FactorF -> ( Expr )
+FactorF -> Factor
+FactorF -> FactorE
+BaseF -> NumF
+BaseF -> ( ExprF )
+BaseF -> Base
+BaseF -> BaseE
+NumF -> DigitsF
+NumF -> Num
+NumF -> NumE
+DigitsF -> Digit
+DigitsF -> Digit DigitsF
+DigitsF -> Digits
+DigitsF -> DigitsE
+ExprG -> TermG ExprTail
+ExprG -> TermG ExprTailA
+ExprG -> Expr
+ExprG -> ExprF
+TermG -> FactorG TermTail
+TermG -> FactorG TermTailA
+TermG -> Term
+TermG -> TermF
+FactorG -> SignedBase
+FactorG -> ( ExprG )
+FactorG -> ( Expr )
+FactorG -> Factor
+FactorG -> FactorF
+BaseG -> NumG
+BaseG -> ( ExprG )
+BaseG -> Base
+BaseG -> BaseF
+NumG -> DigitsG
+NumG -> Num
+NumG -> NumF
+DigitsG -> Digit
+DigitsG -> Digit DigitsG
+DigitsG -> Digits
+DigitsG -> DigitsF
+ExprH -> TermH ExprTail
+ExprH -> TermH ExprTailA
+ExprH -> Expr
+ExprH -> ExprG
+TermH -> FactorH TermTail
+TermH -> FactorH TermTailA
+TermH -> Term
+TermH -> TermG
+FactorH -> SignedBase
+FactorH -> ( ExprH )
+FactorH -> ( Expr )
+FactorH -> Factor
+FactorH -> FactorG
+BaseH -> NumH
+BaseH -> ( ExprH )
+BaseH -> Base
+BaseH -> BaseG
+NumH -> DigitsH
+NumH -> Num
+NumH -> NumG
+DigitsH -> Digit
+DigitsH -> Digit DigitsH
+DigitsH -> Digits
+DigitsH -> DigitsG
+ExprI -> TermI ExprTail
+ExprI -> TermI ExprTailA
+ExprI -> Expr
+ExprI -> ExprH
+TermI -> FactorI TermTail
+TermI -> FactorI TermTailA
+TermI -> Term
+TermI -> TermH
+FactorI -> SignedBase
+FactorI -> ( ExprI )
+FactorI -> ( Expr )
+FactorI -> Factor
+FactorI -> FactorH
+BaseI -> NumI
+BaseI -> ( ExprI )
+BaseI -> Base
+BaseI -> BaseH
+NumI -> DigitsI
+NumI -> Num
+NumI -> NumH
+DigitsI -> Digit
+DigitsI -> Digit DigitsI
+DigitsI -> Digits
+DigitsI -> DigitsH
+ExprJ -> TermJ ExprTail
+ExprJ -> TermJ ExprTailA
+ExprJ -> Expr
+ExprJ -> ExprI
+TermJ -> FactorJ TermTail
+TermJ -> FactorJ TermTailA
+TermJ -> Term
+TermJ -> TermI
+FactorJ -> SignedBase
+FactorJ -> ( ExprJ )
+FactorJ -> ( Expr )
+FactorJ -> Factor
+FactorJ -> FactorI
+BaseJ -> NumJ
+BaseJ -> ( ExprJ )
+BaseJ -> Base
+BaseJ -> BaseI
+NumJ -> DigitsJ
+NumJ -> Num
+NumJ -> NumI
+DigitsJ -> Digit
+DigitsJ -> Digit DigitsJ
+DigitsJ -> Digits
+DigitsJ -> DigitsI
+ExprK -> TermK ExprTail
+ExprK -> TermK ExprTailA
+ExprK -> Expr
+ExprK -> ExprJ
+TermK -> FactorK TermTail
+TermK -> FactorK TermTailA
+TermK -> Term
+TermK -> TermJ
+FactorK -> SignedBase
+FactorK -> ( ExprK )
+FactorK -> ( Expr )
+FactorK -> Factor
+FactorK -> FactorJ
+BaseK -> NumK
+BaseK -> ( ExprK )
+BaseK -> Base
+BaseK -> BaseJ
+NumK -> DigitsK
+NumK -> Num
+NumK -> NumJ
+DigitsK -> Digit
+DigitsK -> Digit DigitsK
+DigitsK -> Digits
+DigitsK -> DigitsJ
+ExprL -> TermL ExprTail
+ExprL -> TermL ExprTailA
+ExprL -> Expr
+ExprL -> ExprK
+TermL -> FactorL TermTail
+TermL -> FactorL TermTailA
+TermL -> Term
+TermL -> TermK
+FactorL -> SignedBase
+FactorL -> ( ExprL )
+FactorL -> ( Expr )
+FactorL -> Factor
+FactorL -> FactorK
+BaseL -> NumL
+BaseL -> ( ExprL )
+BaseL -> Base
+BaseL -> BaseK
+NumL -> DigitsL
+NumL -> Num
+NumL -> NumK
+DigitsL -> Digit
+DigitsL -> Digit DigitsL
+DigitsL -> Digits
+DigitsL -> DigitsK
+ExprM -> TermM ExprTail
+ExprM -> TermM ExprTailA
+ExprM -> Expr
+ExprM -> ExprL
+TermM -> FactorM TermTail
+TermM -> FactorM TermTailA
+TermM -> Term
+TermM -> TermL
+FactorM -> SignedBase
+FactorM -> ( ExprM )
+FactorM -> ( Expr )
+FactorM -> Factor
+FactorM -> FactorL
+BaseM -> NumM
+BaseM -> ( ExprM )
+BaseM -> Base
+BaseM -> BaseL
+NumM -> DigitsM
+NumM -> Num
+NumM -> NumL
+DigitsM -> Digit
+DigitsM -> Digit DigitsM
+DigitsM -> Digits
+DigitsM -> DigitsL
+ExprN -> TermN ExprTail
+ExprN -> TermN ExprTailA
+ExprN -> Expr
+ExprN -> ExprM
+TermN -> FactorN TermTail
+TermN -> FactorN TermTailA
+TermN -> Term
+TermN -> TermM
+FactorN -> SignedBase
+FactorN -> ( ExprN )
+FactorN -> ( Expr )
+FactorN -> Factor
+FactorN -> FactorM
+BaseN -> NumN
+BaseN -> ( ExprN )
+BaseN -> Base
+BaseN -> BaseM
+NumN -> DigitsN
+NumN -> Num
+NumN -> NumM
+DigitsN -> Digit
+DigitsN -> Digit DigitsN
+DigitsN -> Digits
+DigitsN -> DigitsM
+ExprO -> TermO ExprTail
+ExprO -> TermO ExprTailA
+ExprO -> Expr
+ExprO -> ExprN
+TermO -> FactorO TermTail
+TermO -> FactorO TermTailA
+TermO -> Term
+TermO -> TermN
+FactorO -> SignedBase
+FactorO -> ( ExprO )
+FactorO -> ( Expr )
+FactorO -> Factor
+FactorO -> FactorN
+BaseO -> NumO
+BaseO -> ( ExprO )
+BaseO -> Base
+BaseO -> BaseN
+NumO -> DigitsO
+NumO -> Num
+NumO -> NumN
+DigitsO -> Digit
+DigitsO -> Digit DigitsO
+DigitsO -> Digits
+DigitsO -> DigitsN
+ExprP -> TermP ExprTail
+ExprP -> TermP ExprTailA
+ExprP -> Expr
+ExprP -> ExprO
+TermP -> FactorP TermTail
+TermP -> FactorP TermTailA
+TermP -> Term
+TermP -> TermO
+FactorP -> SignedBase
+FactorP -> ( ExprP )
+FactorP -> ( Expr )
+FactorP -> Factor
+FactorP -> FactorO
+BaseP -> NumP
+BaseP -> ( ExprP )
+BaseP -> Base
+BaseP -> BaseO
+NumP -> DigitsP
+NumP -> Num
+NumP -> NumO
+DigitsP -> Digit
+DigitsP -> Digit DigitsP
+DigitsP -> Digits
+DigitsP -> DigitsO
+ExprQ -> TermQ ExprTail
+ExprQ -> TermQ ExprTailA
+ExprQ -> Expr
+ExprQ -> ExprP
+TermQ -> FactorQ TermTail
+TermQ -> FactorQ TermTailA
+TermQ -> Term
+TermQ -> TermP
+FactorQ -> SignedBase
+FactorQ -> ( ExprQ )
+FactorQ -> ( Expr )
+FactorQ -> Factor
+FactorQ -> FactorP
+BaseQ -> NumQ
+BaseQ -> ( ExprQ )
+BaseQ -> Base
+BaseQ -> BaseP
+NumQ -> DigitsQ
+NumQ -> Num
+NumQ -> NumP
+DigitsQ -> Digit
+DigitsQ -> Digit DigitsQ
+DigitsQ -> Digits
+DigitsQ -> DigitsP
+ExprR -> TermR ExprTail
+ExprR -> TermR ExprTailA
+ExprR -> Expr
+ExprR -> ExprQ
+TermR -> FactorR TermTail
+TermR -> FactorR TermTailA
+TermR -> Term
+TermR -> TermQ
+FactorR -> SignedBase
+FactorR -> ( ExprR )
+FactorR -> ( Expr )
+FactorR -> Factor
+FactorR -> FactorQ
+BaseR -> NumR
+BaseR -> ( ExprR )
+BaseR -> Base
+BaseR -> BaseQ
+NumR -> DigitsR
+NumR -> Num
+NumR -> NumQ
+DigitsR -> Digit
+DigitsR -> Digit DigitsR
+DigitsR -> Digits
+DigitsR -> DigitsQ
+ExprS -> TermS ExprTail
+ExprS -> TermS ExprTailA
+ExprS -> Expr
+ExprS -> ExprR
+TermS -> FactorS TermTail
+TermS -> FactorS TermTailA
+TermS -> Term
+TermS -> TermR
+FactorS -> SignedBase
+FactorS -> ( ExprS )
+FactorS -> ( Expr )
+FactorS -> Factor
+FactorS -> FactorR
+BaseS -> NumS
+BaseS -> ( ExprS )
+BaseS -> Base
+BaseS -> BaseR
+NumS -> DigitsS
+NumS -> Num
+NumS -> NumR
+DigitsS -> Digit
+DigitsS -> Digit DigitsS
+DigitsS -> Digits
+DigitsS -> DigitsR
+ExprT -> TermT ExprTail
+ExprT -> TermT ExprTailA
+ExprT -> Expr
+ExprT -> ExprS
+TermT -> FactorT TermTail
+TermT -> FactorT TermTailA
+TermT -> Term
+TermT -> TermS
+FactorT -> SignedBase
+FactorT -> ( ExprT )
+FactorT -> ( Expr )
+FactorT -> Factor
+FactorT -> FactorS
+BaseT -> NumT
+BaseT -> ( ExprT )
+BaseT -> Base
+BaseT -> BaseS
+NumT -> DigitsT
+NumT -> Num
+NumT -> NumS
+DigitsT -> Digit
+DigitsT -> Digit DigitsT
+DigitsT -> Digits
+DigitsT -> DigitsS
+ExprU -> TermU ExprTail
+ExprU -> TermU ExprTailA
+ExprU -> Expr
+ExprU -> ExprT
+TermU -> FactorU TermTail
+TermU -> FactorU TermTailA
+TermU -> Term
+TermU -> TermT
+FactorU -> SignedBase
+FactorU -> ( ExprU )
+FactorU -> ( Expr )
+FactorU -> Factor
+FactorU -> FactorT
+BaseU -> NumU
+BaseU -> ( ExprU )
+BaseU -> Base
+BaseU -> BaseT
+NumU -> DigitsU
+NumU -> Num
+NumU -> NumT
+DigitsU -> Digit
+DigitsU -> Digit DigitsU
+DigitsU -> Digits
+DigitsU -> DigitsT
+ExprV -> TermV ExprTail
+ExprV -> TermV ExprTailA
+ExprV -> Expr
+ExprV -> ExprU
+TermV -> FactorV TermTail
+TermV -> FactorV TermTailA
+TermV -> Term
+TermV -> TermU
+FactorV -> SignedBase
+FactorV -> ( ExprV )
+FactorV -> ( Expr )
+FactorV -> Factor
+FactorV -> FactorU
+BaseV -> NumV
+BaseV -> ( ExprV )
+BaseV -> Base
+BaseV -> BaseU
+NumV -> DigitsV
+NumV -> Num
+NumV -> NumU
+DigitsV -> Digit
+DigitsV -> Digit DigitsV
+DigitsV -> Digits
+DigitsV -> DigitsU
+ExprW -> TermW ExprTail
+ExprW -> TermW ExprTailA
+ExprW -> Expr
+ExprW -> ExprV
+TermW -> FactorW TermTail
+TermW -> FactorW TermTailA
+TermW -> Term
+TermW -> TermV
+FactorW -> SignedBase
+FactorW -> ( ExprW )
+FactorW -> ( Expr )
+FactorW -> Factor
+FactorW -> FactorV
+BaseW -> NumW
+BaseW -> ( ExprW )
+BaseW -> Base
+BaseW -> BaseV
+NumW -> DigitsW
+NumW -> Num
+NumW -> NumV
+DigitsW -> Digit
+DigitsW -> Digit DigitsW
+DigitsW -> Digits
+DigitsW -> DigitsV
+ExprX -> TermX ExprTail
+ExprX -> TermX ExprTailA
+ExprX -> Expr
+ExprX -> ExprW
+TermX -> FactorX TermTail
+TermX -> FactorX TermTailA
+TermX -> Term
+TermX -> TermW
+FactorX -> SignedBase
+FactorX -> ( ExprX )
+FactorX -> ( Expr )
+FactorX -> Factor
+FactorX -> FactorW
+BaseX -> NumX
+BaseX -> ( ExprX )
+BaseX -> Base
+BaseX -> BaseW
+NumX -> DigitsX
+NumX -> Num
+NumX -> NumW
+DigitsX -> Digit
+DigitsX -> Digit DigitsX
+DigitsX -> Digits
+DigitsX -> DigitsW
+ExprY -> TermY ExprTail
+ExprY -> TermY ExprTailA
+ExprY -> Expr
+ExprY -> ExprX
+TermY -> FactorY TermTail
+TermY -> FactorY TermTailA
+TermY -> Term
+TermY -> TermX
+FactorY -> SignedBase
+FactorY -> ( ExprY )
+FactorY -> ( Expr )
+FactorY -> Factor
+FactorY -> FactorX
+BaseY -> NumY
+BaseY -> ( ExprY )
+BaseY -> Base
+BaseY -> BaseX
+NumY -> DigitsY
+NumY -> Num
+NumY -> NumX
+DigitsY -> Digit
+DigitsY -> Digit DigitsY
+DigitsY -> Digits
+DigitsY -> DigitsX
+ExprZ -> TermZ ExprTail
+ExprZ -> TermZ ExprTailA
+ExprZ -> Expr
+ExprZ -> ExprY
+TermZ -> FactorZ TermTail
+TermZ -> FactorZ TermTailA
+TermZ -> Term
+TermZ -> TermY
+FactorZ -> SignedBase
+FactorZ -> ( ExprZ )
+FactorZ -> ( Expr )
+FactorZ -> Factor
+FactorZ -> FactorY
+BaseZ -> NumZ
+BaseZ -> ( ExprZ )
+BaseZ -> Base
+BaseZ -> BaseY
+NumZ -> DigitsZ
+NumZ -> Num
+NumZ -> NumY
+DigitsZ -> Digit
+DigitsZ -> Digit DigitsZ
+DigitsZ -> Digits
+DigitsZ -> DigitsY
+
+@settings:
+max_word_length = 30
+min_word_length = 1
+max_depth = 20
+max_words = 20
+max_variable_expansions_per_word = 50
+generator = RANDOM

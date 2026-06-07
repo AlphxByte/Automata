@@ -1,0 +1,6 @@
+@alphabet: a b
+@input: ((a|b)*abb)|(ba*a)|(ab|ba)*(aa|bb)
+@tests:
+ababb
+
+

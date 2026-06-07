@@ -1,0 +1,26 @@
+@variables:
+S
+A
+B
+
+@start_variable:
+S
+
+@terminals:
+a b
+
+@rules:
+S -> A B
+A -> a A
+A -> a
+B -> b B
+B -> b
+
+@tests:
+ab
+aab
+aaab
+abb
+aabb
+aaabb
+aaaabbbb
